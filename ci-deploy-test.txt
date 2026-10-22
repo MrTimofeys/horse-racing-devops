@@ -1,0 +1,2 @@
+Проверка автоматического CI/CD через TeamCity.
+ЛР № 5 — Build -> Deploy STAGE.
