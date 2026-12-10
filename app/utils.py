@@ -69,7 +69,7 @@ def format_place(place: int | None) -> str:
         suffix = "е"
     else:
         suffix = {1: "е", 2: "е", 3: "е", 4: "е"}.get(place % 10, "е")
-    return f"{place}-{suffix} позиция"
+    return f"{place}-{suffix} место"
 
 
 def parse_positive_int(
