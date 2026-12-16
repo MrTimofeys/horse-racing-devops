@@ -33,6 +33,7 @@ from ..web import flash_for, redirect, render
 router = APIRouter(prefix="/races", tags=["Состязания"])
 
 TEMPLATE_FORM = "races/form.html"
+MAX_DISTANCE_M = 2_147_483_647
 
 
 def _hippodrome_choices(db: Session):
@@ -46,6 +47,7 @@ def _race_form_context(db: Session, *, race, data, error=None) -> dict:
         "error": error,
         "hippodromes": _hippodrome_choices(db),
         "statuses": RACE_STATUSES,
+        "max_distance_m": MAX_DISTANCE_M,
     }
 
 
@@ -91,6 +93,7 @@ def race_new(
         "hippodrome_id": "",
         "status": RACE_PLANNED,
         "notes": "",
+        "distance_m": "",
     }
     return render(
         request, db, TEMPLATE_FORM, **_race_form_context(db, race=None, data=data)
@@ -106,6 +109,7 @@ def race_create(
     hippodrome_id: str = Form(""),
     status: str = Form(RACE_PLANNED),
     notes: str = Form(""),
+    distance_m: str = Form(""),
     db: Session = Depends(get_db),
     user: User = Depends(require_editor),
 ):
@@ -116,6 +120,7 @@ def race_create(
         "hippodrome_id": hippodrome_id,
         "status": status,
         "notes": notes,
+        "distance_m": distance_m,
     }
     try:
         race = crud.create_race(
@@ -126,6 +131,9 @@ def race_create(
             hippodrome_id=int(hippodrome_id) if hippodrome_id.strip() else 0,
             status=parse_choice(status, field="Статус", allowed=RACE_STATUSES),
             notes=optional_text(notes, max_length=2000),
+            distance_m=parse_positive_int(
+                distance_m, field="Дистанция", maximum=MAX_DISTANCE_M
+            ),
         )
     except ValidationError as exc:
         return render(
@@ -185,6 +193,7 @@ def race_edit(
         "hippodrome_id": str(race.hippodrome_id),
         "status": race.status,
         "notes": race.notes,
+        "distance_m": race.distance_m if race.distance_m is not None else "",
     }
     return render(request, db, TEMPLATE_FORM, **_race_form_context(db, race=race, data=data))
 
@@ -199,6 +208,7 @@ def race_update(
     hippodrome_id: str = Form(""),
     status: str = Form(RACE_PLANNED),
     notes: str = Form(""),
+    distance_m: str = Form(""),
     db: Session = Depends(get_db),
     user: User = Depends(require_editor),
 ):
@@ -213,6 +223,7 @@ def race_update(
         "hippodrome_id": hippodrome_id,
         "status": status,
         "notes": notes,
+        "distance_m": distance_m,
     }
     try:
         crud.update_race(
@@ -224,6 +235,9 @@ def race_update(
             hippodrome_id=int(hippodrome_id),
             status=parse_choice(status, field="Статус", allowed=RACE_STATUSES),
             notes=optional_text(notes, max_length=2000),
+            distance_m=parse_positive_int(
+                distance_m, field="Дистанция", maximum=MAX_DISTANCE_M
+            ),
         )
     except (ValidationError, ValueError) as exc:
         error = str(exc) if isinstance(exc, ValidationError) else "Выберите ипподром из списка"

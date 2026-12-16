@@ -1,0 +1,12 @@
+rules:
+  - id: postgres-grant-to-public
+    languages: [generic]
+    severity: ERROR
+    message: Проверьте выдачу привилегий роли PUBLIC.
+    pattern-regex: '(?im)^[ \t]*GRANT\b[^;]*\bTO\s+PUBLIC\b'
+
+  - id: postgres-alter-role-superuser
+    languages: [generic]
+    severity: ERROR
+    message: Проверьте назначение роли привилегии SUPERUSER.
+    pattern-regex: '(?im)^[ \t]*ALTER\s+ROLE\b[^;]*\bSUPERUSER\b'

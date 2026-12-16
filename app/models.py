@@ -249,6 +249,7 @@ class Race(Base):
         CheckConstraint(
             "status IN ('planned', 'finished', 'cancelled')", name="ck_races_status"
         ),
+        CheckConstraint("distance_m > 0", name="ck_races_distance_m"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -261,6 +262,8 @@ class Race(Base):
     status: Mapped[str] = mapped_column(String(16), default=RACE_PLANNED)
     notes: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+    distance_m: Mapped[int | None] = mapped_column()
 
     hippodrome: Mapped[Hippodrome] = relationship(back_populates="races")
     results: Mapped[list["RaceResult"]] = relationship(

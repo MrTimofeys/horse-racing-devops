@@ -326,6 +326,7 @@ def create_race(
     hippodrome_id: int,
     status: str,
     notes: str = "",
+    distance_m: int | None = None,
 ) -> Race:
     """Функция 2 ТЗ: добавление нового состязания."""
     if get_hippodrome(db, hippodrome_id) is None:
@@ -337,6 +338,7 @@ def create_race(
         hippodrome_id=hippodrome_id,
         status=status,
         notes=notes,
+        distance_m=distance_m,
     )
     db.add(race)
     db.commit()
@@ -353,6 +355,7 @@ def update_race(
     hippodrome_id: int,
     status: str,
     notes: str,
+    distance_m: int | None,
 ) -> Race:
     if get_hippodrome(db, hippodrome_id) is None:
         raise ValidationError("Выбранный ипподром не найден")
@@ -362,6 +365,7 @@ def update_race(
     race.hippodrome_id = hippodrome_id
     race.status = status
     race.notes = notes
+    race.distance_m = distance_m
     db.commit()
     return race
 

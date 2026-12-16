@@ -56,9 +56,15 @@
   </div>
 
   <label class="field">
+    <span class="field__label">Дистанция, м</span>
+    <input class="field__input" type="number" name="distance_m" min="1"
+           max="{{ max_distance_m }}" step="1" value="{{ data.distance_m }}">
+  </label>
+
+  <label class="field">
     <span class="field__label">Примечания</span>
     <textarea class="field__input" name="notes" rows="3" maxlength="2000"
-              placeholder="Дистанция, тип дорожки, условия заезда">{{ data.notes }}</textarea>
+              placeholder="Тип дорожки, условия заезда">{{ data.notes }}</textarea>
   </label>
 
   <div class="form__actions">
