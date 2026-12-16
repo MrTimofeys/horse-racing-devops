@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict h1fuNkOJtEZDAOS9NDD7zMGJFni9S6fhPEzH69iGTNATnkNL6sa694pN3RWkdDu
+\restrict RuwNMYaAkSHSWgdoYk4r6vLNY8nsremnUaGfD6SJmZzxMR79AakUKsrmPCtVwfb
 
 -- Dumped from database version 16.15 (Debian 16.15-1.pgdg13+2)
 -- Dumped by pg_dump version 16.15 (Debian 16.15-1.pgdg13+2)
@@ -224,6 +224,8 @@ CREATE TABLE public.races (
     status character varying(16) NOT NULL,
     notes text NOT NULL,
     created_at timestamp without time zone DEFAULT now() NOT NULL,
+    distance_m integer,
+    CONSTRAINT ck_races_distance_m CHECK ((distance_m > 0)),
     CONSTRAINT ck_races_status CHECK (((status)::text = ANY ((ARRAY['planned'::character varying, 'finished'::character varying, 'cancelled'::character varying])::text[])))
 );
 
@@ -571,5 +573,5 @@ ALTER TABLE ONLY public.user_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict h1fuNkOJtEZDAOS9NDD7zMGJFni9S6fhPEzH69iGTNATnkNL6sa694pN3RWkdDu
+\unrestrict RuwNMYaAkSHSWgdoYk4r6vLNY8nsremnUaGfD6SJmZzxMR79AakUKsrmPCtVwfb
 
