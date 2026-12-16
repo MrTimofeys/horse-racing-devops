@@ -8,6 +8,7 @@
     <p class="muted">
       {{ race.race_date.strftime('%d.%m.%Y') }} в {{ race.race_time.strftime('%H:%M') }} ·
       {{ race.hippodrome.full_name }}
+      {% if race.distance_m is not none %}<br>Дистанция — {{ race.distance_m }} м{% endif %}
       {% if race.notes %}<br>{{ race.notes }}{% endif %}
     </p>
   </div>
